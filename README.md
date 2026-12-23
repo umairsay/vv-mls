@@ -33,6 +33,12 @@ What decides what a player gets paid? Mostly his roster slot. So what decides th
 
 Bold is significant at 5%. All columns control for popularity, age, age², minutes, position and club.
 
+## The opportunity
+
+If the league doesn't pay for defending, a club that takes it seriously has an edge. In 2024 my example was Vancouver: win the ball in midfield, hold the shape, players who make the system work rather than players who work despite it.
+
+In December 2026 they won their first MLS Cup. 1-0. A defender scored the winner.
+
 ## What I want to know next
 
 I think MLS needs promotion and relegation. Right now you can finish last and keep your place. There's no fear of going down, none of the desperation that brings out raw emotion and ability in other leagues. Would defending pay if there were? I think so. The USL, a rival league, plans to bring it in for 2028. I'll be watching, and MLS probably will be too, because there may be a new sheriff in town...
