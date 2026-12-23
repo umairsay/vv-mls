@@ -8,8 +8,8 @@ What decides what a player gets paid? Mostly his roster slot. So what decides th
 
 1. **What decides pay?** Mainly the roster slot. Then age, position and minutes, then performance.
 2. **What decides the slot?** Age, position and performance. It goes most often to attackers around 30.
-3. **Why them?** This is where the data stops. The easy answer is that big names sell tickets, but search popularity barely predicts who gets a slot.
-4. **Why do slots exist at all?** Because MLS wrote the rules. It caps pay, then lets each club break the cap for a few players.
+3. **Why them?** Because people pay to see identity and quality. And attackers tend to be the brightest, most visible stars.
+4. **Why do slots exist at all?** Because MLS believes in parity, but not enough to give up stars. A slot is that doubt, written into the rules.
 
 *From my MSc Economics dissertation, "Visible Value: Performance, Popularity, and Wage Determination in Major League Soccer" (University of St Andrews, 2025). Fixed-effects wage regressions on 440 players, joining salaries, performance and search popularity.*
 
@@ -23,12 +23,6 @@ What decides what a player gets paid? Mostly his roster slot. So what decides th
 
 **Defending doesn't pay, even for defenders.** I checked defenders on their own, in case comparing them with strikers was the problem. It wasn't. The return is roughly zero (-0.04, 95% CI -0.16 to 0.08).
 
-**On a Regular contract, output doesn't show up in pay.** 200 players, and no performance measure is significant at 5%. Stephen Afrifa scores 1.56 overall and makes $104,000.
-
-**Then there's Busquets.** $8.5 million, an overall score of 0.24. Whether that's paying for the career, the name or something else entirely is a question the data raises but doesn't answer.
-
-This is not a market failure. It is the market working as MLS designed it.
-
 | Return to 1 SD, log points (SE) | Total | Same slot | Same 2024 pay |
 |---|---|---|---|
 | Attack | **0.276 (0.056)** | **0.123 (0.047)** | **0.110 (0.033)** |
@@ -38,6 +32,10 @@ This is not a market failure. It is the market working as MLS designed it.
 | Defense | **-0.098 (0.034)** | -0.043 (0.029) | -0.024 (0.027) |
 
 Bold is significant at 5%. All columns control for popularity, age, age², minutes, position and club.
+
+## What I want to know next
+
+I think MLS needs promotion and relegation. Right now you can finish last and keep your place. There's no fear of going down, none of the desperation that brings out raw emotion and ability in other leagues. Would defending pay if there were? I think so. The USL, a rival league, plans to bring it in for 2028. I'll be watching, and MLS probably will be too, because there may be a new sheriff in town...
 
 ## How I did it
 
@@ -58,7 +56,7 @@ I also tried to break the attack result. It holds without controlling for minute
 - **The slot is partly defined by pay.** Clubs use Designated Player slots on players who cost more than the cap allows, so some of that 51% is built in. It's also a share of what the model explains. Of all salary variance, it's about 38%.
 - **It isn't causal.** I can't see contract length, agents or injuries. Something hidden that mattered as much as last year's salary would erase the attack result.
 - **Popularity is mostly Messi.** He sits 18 standard deviations above the mean. Drop the top 1% and the effect is no longer distinguishable from zero.
-- **Tackles, interceptions and blocks aren't all of defending.** Defense is about discipline; anticipating and preventing threats before they occur. These stats miss a lot of that.
+- **Tackles, interceptions and blocks aren't all of defending.** Defense is about discipline; anticipating and preventing threats before they occur. Stats can miss a lot of that.
 - **It's one season.**
 
 ## Run it
