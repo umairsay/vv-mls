@@ -11,8 +11,6 @@ What decides what a player gets paid? Mostly his roster slot. So what decides th
 3. **Why them?** This is where the data stops. The easy answer is that big names sell tickets, but search popularity barely predicts who gets a slot.
 4. **Why do slots exist at all?** Because MLS wrote the rules. It caps pay, then lets each club break the cap for a few players.
 
-**[Read the story](https://umairsay.github.io/pppMLS/pppMLS.html)** · **[Reprice the league yourself](https://umairsay.github.io/pppMLS/explorer.html)**
-
 *From my MSc Economics dissertation, "Visible Value: Performance, Popularity, and Wage Determination in Major League Soccer" (University of St Andrews, 2025). Fixed-effects wage regressions on 440 players, joining salaries, performance and search popularity.*
 
 ## What I found
