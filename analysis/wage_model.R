@@ -23,7 +23,7 @@ packs <- c(
   "readr", "dplyr", "tidyr", "ggplot2", "forcats", "stringr", "purrr", "tibble",
   "fixest", "modelsummary", "clubSandwich",
   "broom", "marginaleffects", "sandwich", "glue", "knitr",
-  "ggrepel", "scales", "nnet"
+  "scales", "nnet"
 )
 missing <- setdiff(packs, rownames(installed.packages()))
 if (length(missing)) {
@@ -359,56 +359,62 @@ simple_fit      <- lm(log_w2025 ~ overall_raw, data = df)
 df$resid_simple <- residuals(simple_fit)
 
 labeled_players <- c(
-  "Sergio Busquets", "Lionel Messi", "Jordi Alba", "Lorenzo Insigne", "Emil Forsberg",
-  "Christian Benteke", "Aleksei Miranchuk", "Hany Mukhtar", "Ryan Gauld", "Carles Gil",
-  "Riqui Puig", "Walker Zimmerman", "Hugo Cuypers", "Léo Chú", "Evander", "Luciano Acosta",
-  "Olivier Giroud", "Sam Surridge", "Dejan Joveljić", "Jonathan Rodríguez", "Joseph Paintsil",
-  "Federico Bernardeschi", "Denis Bouanga", "Ezequiel Ponce", "Jordan Morris", "Petar Musa",
-  "Albert Rusnák", "Diego Rossi", "Luis Muriel", "Gabriel Chaves",
-  "Giacomo Vrioni", "Mikael Uhre", "Kevin Cabral", "Cristian Arango", "Dániel Gazdag",
-  "Eduard Löwen", "Marco Reus",
-  "Alhassan Yusuf", "David Martínez", "Julián Fernández", "Santiago Moreno", "Luca Orellano",
-  "Joseph Rosales", "Maximilian Arfsten", "Edwin Mosquera", "Lassi Lappalainen",
-  "Mauricio Cuevas", "Iuri Tavares", "Malachi Jones", "Stephen Afrifa"
+  "Lionel Messi", "Sergio Busquets", "Riqui Puig", "Gabriel Chaves",  # Pec
+  "Olivier Giroud", "Maximilian Arfsten", "Stephen Afrifa"
 )
 
+dollars <- label_dollar(accuracy = 0.1, scale_cut = cut_short_scale())
 df <- df %>%
-  mutate(scatter_label = if_else(player %in% labeled_players, player_label, NA_character_))
+  mutate(scatter_label = if_else(
+    player %in% labeled_players,
+    paste0(player_label, "\n", if_else(salary2025 >= 1e6, dollars(salary2025),
+                                       label_dollar(accuracy = 1, scale = 1e-3, suffix = "K")(salary2025))),
+    NA_character_
+  ))
+# Label positions, set by hand so no name covers another player
+label_spots <- tribble(
+  ~player,              ~dx,   ~up,  ~hjust,
+  "Lionel Messi",       -0.06, 1.00, 1,
+  "Sergio Busquets",     0.00, 1.32, 0.5,
+  "Riqui Puig",          0.06, 1.00, 0,
+  "Gabriel Chaves",      0.00, 1.32, 0.5,
+  "Olivier Giroud",     -0.04, 1.32, 0,
+  "Maximilian Arfsten",  0.04, 0.76, 0,
+  "Stephen Afrifa",      0.06, 1.00, 0
+)
+story <- df %>% filter(!is.na(scatter_label)) %>% left_join(label_spots, by = "player")
+stopifnot(nrow(story) == length(labeled_players))
 
 resid_lim <- ceiling(max(abs(df$resid_simple), na.rm = TRUE) * 10) / 10
 
-p_scatter <- ggplot(df, aes(x = overall_raw, y = log_w2025)) +
-  geom_point(aes(color = resid_simple), alpha = 0.65, size = 1.8) +
-  geom_smooth(method = "lm", se = TRUE, color = COL_DARK,
-              fill = "#CCCCCC", alpha = 0.25, linewidth = 0.8) +
-  geom_text_repel(
-    aes(label = scatter_label),
-    size          = 2.7,
-    max.overlaps  = 55,
-    na.rm         = TRUE,
-    segment.color = "#AAAAAA",
-    segment.size  = 0.25,
-    color         = COL_DARK,
-    family        = "sans"
+p_scatter <- ggplot(df, aes(x = overall_raw, y = salary2025)) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE, color = COL_DARK, linewidth = 0.8) +
+  geom_point(aes(color = resid_simple), alpha = 0.6, size = 2) +
+  geom_point(data = story, aes(fill = resid_simple), shape = 21, size = 4,
+             color = COL_DARK, stroke = 0.7) +
+  geom_text(
+    data       = story,
+    aes(x = overall_raw + dx, y = salary2025 * up, label = scatter_label, hjust = hjust),
+    size       = 3.7,
+    fontface   = "bold",
+    lineheight = 0.95,
+    color      = COL_DARK,
+    family     = "sans"
   ) +
-  scale_color_gradient2(
-    low      = COL_BLUE,
-    mid      = COL_MID,
-    high     = COL_RED,
-    midpoint = 0,
-    limits   = c(-resid_lim, resid_lim),
-    name     = "Residual"
+  scale_color_gradient2(low = COL_BLUE, mid = COL_MID, high = COL_RED, midpoint = 0,
+                        limits = c(-resid_lim, resid_lim), aesthetics = c("colour", "fill"),
+                        guide = "none") +
+  scale_y_log10(
+    breaks = c(1e5, 2.5e5, 5e5, 1e6, 2.5e6, 5e6, 1e7),
+    labels = c("$100K", "$250K", "$500K", "$1M", "$2.5M", "$5M", "$10M"),
+    expand = expansion(mult = c(0.05, 0.1))
   ) +
+  scale_x_continuous(expand = expansion(mult = c(0.04, 0.14))) +
   labs(
     title    = "Performance vs Pay",
-    subtitle = "Red = paid above model prediction  ·  Blue = paid below",
-    x        = "Overall performance score",
-    y        = "Log salary"
-  ) +
-  theme(
-    legend.position    = "right",
-    legend.key.height  = unit(1.6, "lines"),
-    panel.grid.major.x = element_line(color = COL_GRID, linewidth = 0.4)
+    subtitle = "Red = paid above what performance predicts  ·  Blue = paid below",
+    x        = "Overall performance score, 2024 (0 = league average)",
+    y        = "Salary, 2025"
   )
 
 ggsave("figures/4_performance_vs_pay.png", p_scatter, width = 9, height = 6.5, dpi = 300, bg = "white")

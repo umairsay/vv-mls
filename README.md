@@ -19,7 +19,7 @@ What decides what a player gets paid? Mostly his roster slot. So what decides th
 
 ![Share of explained salary variance by factor](figures/1_variance_shares.png)
 
-**Attacking pays. The slot absorbs about half of it.** One standard deviation more attacking output goes with 0.28 log points more pay. Once the slot is accounted for, it's 0.12. Compare players who earned the same in 2024 and it's still there: about 11% more in 2025.
+**Attacking pays. The slot absorbs about half of it.** One standard deviation more attacking output goes with 0.28 log points more pay. Once the slot is accounted for, it's 0.12. Compare players who earned the same in 2024 and it's still there: about 12% more in 2025.
 
 **Defending doesn't pay, even for defenders.** I checked defenders on their own, in case comparing them with strikers was the problem. It wasn't. The return is roughly zero (-0.04, 95% CI -0.16 to 0.08).
 
