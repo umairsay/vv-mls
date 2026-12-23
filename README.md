@@ -1,7 +1,5 @@
 # Visible Value: what determines pay in Major League Soccer?
 
-What decides what a player gets paid? Mostly his roster slot. So what decides the slot? I kept asking until the data ran out.
-
 ![Performance vs pay for 440 MLS players](figures/4_performance_vs_pay.png)
 
 *Each dot is a player. Red is paid more than his performance predicts, blue is paid less.*
